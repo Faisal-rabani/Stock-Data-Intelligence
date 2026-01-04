@@ -33,7 +33,7 @@ const Navbar = () => {
 
                     <Nav>
                         <Nav.Link
-                            href="https://github.com/yourusername/stock-dashboard"
+                            href="https://github.com/Faisal-rabani/Stock-Data-Intelligence"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
