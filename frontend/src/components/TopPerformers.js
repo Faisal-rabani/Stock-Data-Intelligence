@@ -17,34 +17,57 @@ const TopPerformers = () => {
             setLoading( true );
             setError( null );
 
-            // This would be a new API endpoint we'd need to add
-            const response = await fetch( `/api/top-performers?days=${period}` );
-            const data = await response.json();
+            console.log( 'Loading top performers for period:', period );
 
-            if ( data.success ) {
-                setPerformers( data.data );
+            // Use the stockAPI service
+            const response = await stockAPI.getTopPerformers( period );
+
+            console.log( 'Top performers response:', response );
+
+            if ( response.success ) {
+                setPerformers( response.data );
+                console.log( 'Top performers data:', response.data );
+            } else {
+                setError( 'Failed to load top performers: ' + ( response.error || 'Unknown error' ) );
             }
         } catch ( err ) {
-            setError( 'Failed to load top performers' );
+            console.error( 'Error loading top performers:', err );
+            setError( 'Failed to load top performers: ' + err.message );
         } finally {
             setLoading( false );
         }
     };
 
     const formatPercentage = ( value ) => {
-        const color = value >= 0 ? 'success' : 'danger';
+        // Convert to number and handle edge cases
+        const numValue = typeof value === 'string' ? parseFloat( value ) : Number( value );
+
+        // Check if it's a valid number
+        if ( isNaN( numValue ) ) {
+            return <Badge bg="secondary">N/A</Badge>;
+        }
+
+        const color = numValue >= 0 ? 'success' : 'danger';
         return (
             <Badge bg={color}>
-                {value >= 0 ? '+' : ''}{value.toFixed( 2 )}%
+                {numValue >= 0 ? '+' : ''}{numValue.toFixed( 2 )}%
             </Badge>
         );
     };
 
     const formatPrice = ( price ) => {
+        // Convert to number and handle edge cases
+        const numPrice = typeof price === 'string' ? parseFloat( price ) : Number( price );
+
+        // Check if it's a valid number
+        if ( isNaN( numPrice ) ) {
+            return 'N/A';
+        }
+
         return new Intl.NumberFormat( 'en-IN', {
             style: 'currency',
             currency: 'INR'
-        } ).format( price );
+        } ).format( numPrice );
     };
 
     return (

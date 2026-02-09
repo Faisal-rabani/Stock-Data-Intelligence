@@ -83,6 +83,16 @@ export const stockAPI = {
         }
     },
 
+    // Get top performers
+    getTopPerformers: async ( days = 30 ) => {
+        try {
+            const response = await api.get( `/top-performers?days=${days}` );
+            return response.data;
+        } catch ( error ) {
+            throw new Error( error.response?.data?.error || 'Failed to fetch top performers' );
+        }
+    },
+
     // Health check
     healthCheck: async () => {
         try {
